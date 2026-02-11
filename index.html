@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula 1 Site</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-light: #f5f5f5;
+  --bg-dark: #050505;
+  --text-light: #000;
+  --text-dark: #0f0;
+  --primary: #ff0000;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  transition:0.4s;
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top:0;
+  width:100%;
+  padding: 15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+}
+
+header h1 { font-family: 'Orbitron', sans-serif; font-size: 24px; color: #fff; letter-spacing:2px; }
+header button {
+  padding:8px 16px;
+  border:none;
+  cursor:pointer;
+  background:#ff0000;
+  color:#fff;
+  border-radius:5px;
+}
+
+/* HERO SECTION */
+.hero {
+  height:100vh;
+  background: linear-gradient(120deg, #11111156, #0000005b);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero .showTexts{
+  position: relative;
+  z-index: 10;
+}
+.hero video{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.hero h2 {
+  font-size:48px;
+  color:#ff0000;
+  animation: fadeInUp 2s ease forwards;
+}
+
+.hero p {
+  font-size:20px;
+  margin-top:10px;
+  color:#fff;
+  animation: fadeInUp 2s ease 0.5s forwards;
+}
+
+/* ANIMATION */
+@keyframes fadeInUp {
+  0% { opacity:0; transform: translateY(50px);}
+  100% { opacity:1; transform: translateY(0);}
+}
+
+/* SECTION STYLING */
+section {
+  padding:80px 20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+section h2 {
+  text-align:center;
+  font-size:36px;
+  margin-bottom:40px;
+  color:#ff0000;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.3s;
+  cursor:pointer;
+}
+.card:hover { transform: translateY(-10px) scale(1.05); }
+.card img { width:100%; display:block; }
+.card h3 { padding:15px; color:#ff0000; }
+.card p { padding:15px; color:#d4ffd6; }
+
+/* VIDEO */
+.video iframe {
+  width:100%;
+  height:200px;
+  border:none;
+  border-radius:10px;
+}
+
+/* NEWS */
+.news p { padding:10px 0; }
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:20px;
+  background:#111;
+  color:#fff;
+}
+
+/* DAY / NIGHT MODE */
+body.light header { background: rgba(255,255,255,0.7); }
+body.light .hero { background: linear-gradient(120deg, #eee, #ddd); }
+body.light .card { background: rgba(255,255,255,0.2); }
+body.light .card h3 { color: #ff0000; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#"><img src="https://wallpapercave.com/wp/wp8757575.png" alt="" width="60px" style="border-radius: 5px;"  ></a>
+  <button onclick="toggleMode()">🌙 / 🌞</button>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <video src="https://www.pexels.com/ru-ru/download/video/18447542/" muted autoplay loop >sadfsf</video>
+  <div class="showTexts">
+    <h2>🏎️ Welcome to Formula 1 World</h2>
+    <p>Latest news, races, teams, and videos all in one place!</p>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <h2>🏁 Race Schedule</h2>
+  <div class="grid">
+    <div class="card">
+      <img src=https://i.pinimg.com/736x/a9/7f/98/a97f985db408598a288681bfddf17ed1.jpg>
+      <h3>Australian GP - March 10</h3>
+    </div>
+    <div class="card">
+      <img src=https://i.pinimg.com/736x/bf/9c/af/bf9caf97970b6f15c82776294f391408.jpg>
+      <h3>Saudi Arabian GP - March 24</h3>
+    </div>
+    <div class="card">
+      <img src=https://i.pinimg.com/736x/ab/fb/37/abfb370d3ee4ed51b318151d49f64e88.jpg>
+      <h3>Chinese GP - April 14</h3>
+    </div>
+    <div class="card">
+      <img src=https://i.pinimg.com/1200x/82/96/1f/82961ff0ef4e65aedd06a196aaaed8f5.jpg>
+      <h3>Monaco GP - May 28</h3>
+    </div>
+  </div>
+</section>
+
+<!-- DRIVERS -->
+<section id="drivers">
+  <h2>👨‍🔧 Drivers & Teams</h2>
+  <div class="grid">
+    <div class="card"><img src="https://i.pinimg.com/736x/c5/fb/c6/c5fbc6ad1955a754f56aa38eb5e6f74f.jpg"><h3>Lewis Hamilton</h3></div>
+    <div class="card"><img src=" https://i.pinimg.com/736x/95/3b/3d/953b3df3139c4589d572420d0afe5e68.jpg"><h3>Max Verstappen</h3></div>
+    <div class="card"><img src=https://i.pinimg.com/1200x/2c/ca/36/2cca36d2f6d89d87776ec90cd18e2c39.jpg><h3>Charles Leclerc</h3></div>
+    <div class="card"><img src=https://i.pinimg.com/736x/e4/22/6a/e4226a38474d5034eca01862bd880f0f.jpg><h3>Sergio Pérez</h3></div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <h2>🎥 Videos</h2>
+  <div class="grid video">
+    <div class="card"><iframe width="560" height="315" src="https://www.youtube.com/embed/EDO6UecG7TU?si=h98t2Z74XXigzNnB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3>F1 Highlights</h3></div>
+    <div class="card"><iframe width="560" height="315" src="https://www.youtube.com/embed/zkfKje4t01I?si=-cbitjRZalQ1Eq9R" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><h3>F1 Speed & Tech</h3></div>
+    
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="card">
+    <img src="https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/fom-website/2026/Mercedes/Mercedes-AMG%20F1%20W17%20E%20PERFORMANCE%20-%20GR%204.webp">
+  <h3>
+      Mercedes unveils 2026 car</h3><p> Mercedes представила свой болид для сезона 2026 года под названием Mercedes-AMG F1 W17 E Performance. Эта презентация стала одной из самых ожидаемых, так как в 2026 году Формула-1 переходит на радикально новый технический регламент. 
+      
+Ключевые особенности W17:
+Дизайн и аэродинамика: Машина стала меньше, уже и легче (на 30 кг) своих предшественников. Внедрена система активной аэродинамики с подвижными передними и задними антикрыльями для снижения лобового сопротивления на прямых.
+Силовая установка: Новые двигатели работают на 100% экологически чистом топливе от PETRONAS. Мощность распределяется почти поровну (50/50) между двигателем внутреннего сгорания и электрической составляющей (ERS).
+Ливрея: Дизайн сочетает традиционное серебро Mercedes и глубокий черный цвет, разделенные яркой зеленой линией PETRONAS. На капоте двигателя сохранен узор из трехлучевых звезд.
+Пилоты: В 2026 году за команду продолжат выступать Джордж Расселл и Кими Антонелли. 
+
+</p></div>
+    <div class="card">
+      <img src=https://f1grandprix.motorionline.com/wp-content/uploads/2024/10/hadjar-f1-redbull-1024x682.jpg ```````````` alt="">
+      <h3>Red Bull signs new driver</h3><p>Команда Red Bull Racing официально объявила, что новым напарником Макса Ферстаппена в сезоне 2026 года станет 21-летний француз Изак Хаджар. 
+Основные перестановки:
+Изак Хаджар переходит из дочерней команды Racing Bulls (VCARB) в основной состав Red Bull. В 2025 году он впечатлил руководство, завоевав свой первый подиум на Гран-при Нидерландов.
+Юки Цунода, выступавший за Red Bull в 2025 году, покидает основной состав и переходит на роль тестового и резервного пилота обеих команд Red Bull.
+Арвид Линдблад, 18-летний британский талант, дебютирует в Формуле-1 в составе Racing Bulls, где станет напарником Лиама Лоусона. </p></div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 F1 Fan Site. All rights reserved.
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
